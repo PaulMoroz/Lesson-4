@@ -6,14 +6,17 @@ ENV UV_COMPILE_BYTECODE=1
 
 ENV UV_TOOL_BIN_DIR=/usr/local/bin
 
-COPY models /app/models
 COPY pyproject.toml /app/pyproject.toml
 COPY uv.lock /app/uv.lock
+
 
 RUN uv sync --locked --no-install-project --no-dev
 
 COPY src /app/src
 COPY README.md /app/README.md
+COPY models /app/models
+RUN uv sync --locked --no-dev
+
 
 
 ENV PATH="/app/.venv/bin:$PATH"
